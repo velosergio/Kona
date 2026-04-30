@@ -1,6 +1,6 @@
 node_modules
 dist
-www
+/www
 platforms
 plugins
 .vite
@@ -19,3 +19,7 @@ build
 
 # Vosk model (descargar segun README)
 cordova-plugin-kona-vosk/src/android/assets/vosk-model-small-es/
+
+# Mantener versionado el bridge JS del plugin local
+!cordova-plugin-kona-vosk/www/
+!cordova-plugin-kona-vosk/www/**

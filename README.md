@@ -7,7 +7,7 @@ fallback de barrido, splash de marca y panel de ayuda.
 
 ## Stack
 
-- React 18 + TypeScript + Vite (build a `www/`)
+- React + TypeScript + Vite (build a `www/`)
 - Tailwind v4 + shadcn/ui (estilo new-york)
 - Componentes inspirados en ElevenLabs UI (`VoiceButton`, `LiveWaveform`)
 - Biome 1.9 (linter y formatter, en lugar de ESLint/Prettier)

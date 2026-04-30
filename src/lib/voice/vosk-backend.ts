@@ -1,17 +1,27 @@
 import { isCordova } from "@/lib/utils"
 
-export type VoskEventType = "partial" | "result" | "error" | "state"
+export type VoskEventType =
+  | "partial"
+  | "result"
+  | "error"
+  | "state"
+  | "progress"
+  | "install_state"
+
+export type VoskInstallState = "not_installed" | "downloading" | "installed" | "failed"
 
 export interface VoskEvent {
   type: VoskEventType
   text?: string
   raw?: string
-  value?: string
+  value?: unknown
   message?: string
 }
 
 export interface KonaVoskApi {
   init(options?: Record<string, unknown>): Promise<unknown>
+  getInstallState(): Promise<VoskInstallState | string>
+  installModel(options?: { url?: string }): Promise<unknown>
   start(grammar: string[]): Promise<unknown>
   stop(): Promise<unknown>
   destroy(): Promise<unknown>
@@ -44,6 +54,12 @@ function emitFallback(type: VoskEventType, e: VoskEvent) {
 export const browserFallback: KonaVoskApi = {
   async init() {
     browserState.initialized = true
+    return "browser-fallback"
+  },
+  async getInstallState() {
+    return "installed"
+  },
+  async installModel() {
     return "browser-fallback"
   },
   async start() {

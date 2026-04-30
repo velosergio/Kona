@@ -1,4 +1,4 @@
-import { buildPhraseList, voiceGrammar } from "./grammar"
+import { buildPhraseList, getActiveGrammar } from "./grammar"
 import { type ParsedIntent, parseIntent } from "./intent-parser"
 import { getVoskBackend, type VoskEvent } from "./vosk-backend"
 
@@ -22,6 +22,7 @@ export class VoiceEngine {
   private initDone = false
   private initInFlight: Promise<void> | null = null
   private listenersBound = false
+  private lastKnownIntentAt = 0
 
   constructor(events: VoiceEngineEvents = {}) {
     this.events = events
@@ -83,7 +84,16 @@ export class VoiceEngine {
     }
     const onResult = (e: VoskEvent) => {
       const text = e.text ?? ""
+      if (!text.trim()) return
       const parsed = parseIntent(text, 1)
+      if (parsed.intent === "unknown") {
+        // Vosk puede emitir un resultado final vacio/ruidoso justo despues del correcto.
+        // Evita pisar un intent valido reciente con "unknown".
+        const now = Date.now()
+        if (now - this.lastKnownIntentAt < 1500) return
+      } else {
+        this.lastKnownIntentAt = Date.now()
+      }
       this.events.onIntent?.(parsed)
       if (parsed.intent !== "unknown") {
         this.stop().catch(() => {})
@@ -119,7 +129,7 @@ export class VoiceEngine {
     if (this.state !== "ready") return
 
     try {
-      const phrases = buildPhraseList(voiceGrammar)
+      const phrases = buildPhraseList(getActiveGrammar())
       await this.backend.start(phrases)
       this.setState("listening")
       this.scheduleAutoStop()

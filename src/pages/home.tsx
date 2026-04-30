@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { CircularVolume } from "@/components/circular-volume"
 import { ConnectionStatus } from "@/components/connection-status"
+import { GrammarManager } from "@/components/grammar-manager"
 import { HelpPanel } from "@/components/help-panel"
 import { PumpGrid } from "@/components/pump-grid"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -25,7 +26,10 @@ export function Home() {
           <div className="flex items-center gap-2">
             <img src={publicAsset("kona.svg")} alt="Kona" className="h-9" />
           </div>
-          <HelpPanel />
+          <div className="flex items-center gap-2">
+            <GrammarManager />
+            <HelpPanel />
+          </div>
         </header>
 
         <ConnectionStatus />

@@ -74,7 +74,8 @@ const STEPS = [
           <li>"apagar todo"</li>
           <li>"encender bomba dos"</li>
         </ul>
-        Puedes editar la grammar en <code className="text-xs">src/config/voice-grammar.json</code>.
+        Puedes editar la grammar desde el boton <code className="text-xs">Grammar</code> en la
+        pantalla principal.
       </>
     ),
   },

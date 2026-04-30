@@ -14,8 +14,10 @@
     "cordova:prepare": "npm run build && cordova prepare android",
     "check:gradle": "node scripts/check-gradle-warnings.mjs",
     "check:gradle:strict": "node scripts/check-gradle-warnings.mjs --strict",
+    "rebuild": "npm run build && cordova platform rm android && cordova platform add android && npm run apk:debug",
     "apk:debug": "powershell -ExecutionPolicy Bypass -File scripts/cordova-build.ps1 && npm run check:gradle",
-    "apk:release": "powershell -ExecutionPolicy Bypass -File scripts/cordova-build.ps1 -Release && npm run check:gradle"
+    "apk:release": "powershell -ExecutionPolicy Bypass -File scripts/cordova-build.ps1 -Release && npm run check:gradle",
+    "emu:debug": "powershell -ExecutionPolicy Bypass -File scripts/emu-debug.ps1"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

@@ -76,6 +76,20 @@ function copyIfChanged(src, dst, root) {
   return true
 }
 
+function copyTreeIfChanged(srcDir, dstDir, root) {
+  if (!fs.existsSync(srcDir)) return
+  for (const entry of fs.readdirSync(srcDir)) {
+    const src = path.join(srcDir, entry)
+    const dst = path.join(dstDir, entry)
+    const stat = fs.statSync(src)
+    if (stat.isDirectory()) {
+      copyTreeIfChanged(src, dst, root)
+      continue
+    }
+    copyIfChanged(src, dst, root)
+  }
+}
+
 function syncPluginAssets(root) {
   // Fuente canonica: la carpeta raiz del plugin local (la que se commitea).
   const canonicalRoot = path.join(
@@ -93,6 +107,13 @@ function syncPluginAssets(root) {
   const buildExtrasTarget = path.join(
     root, "platforms", "android",
     "cordova-plugin-kona-vosk", "kona-build-extras.gradle"
+  )
+  const canonicalWwwDir = path.join(root, "cordova-plugin-kona-vosk", "www")
+  const installedWwwDir = path.join(root, "plugins", "cordova-plugin-kona-vosk", "www")
+  const canonicalAssetsDir = path.join(canonicalRoot, "assets")
+  const installedAssetsDir = path.join(installedRoot, "assets")
+  const platformAssetsDir = path.join(
+    root, "platforms", "android", "app", "src", "main", "assets"
   )
 
   if (!fs.existsSync(canonicalRoot)) return
@@ -115,6 +136,21 @@ function syncPluginAssets(root) {
         path.join(javaTargetDir, entry),
         root
       )
+    }
+  }
+
+  if (fs.existsSync(canonicalAssetsDir)) {
+    if (fs.existsSync(installedRoot)) {
+      copyTreeIfChanged(canonicalAssetsDir, installedAssetsDir, root)
+    }
+    if (fs.existsSync(platformAssetsDir)) {
+      copyTreeIfChanged(canonicalAssetsDir, platformAssetsDir, root)
+    }
+  }
+
+  if (fs.existsSync(canonicalWwwDir)) {
+    if (fs.existsSync(installedRoot)) {
+      copyTreeIfChanged(canonicalWwwDir, installedWwwDir, root)
     }
   }
 
