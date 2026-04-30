@@ -1,0 +1,24 @@
+{
+  "name": "cordova-plugin-kona-vosk",
+  "version": "0.1.0",
+  "description": "Cordova plugin propio que envuelve Vosk Android (offline speech recognition con grammar dinamica) para Kona.",
+  "cordova": {
+    "id": "cordova-plugin-kona-vosk",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "vosk",
+    "speech-recognition"
+  ],
+  "engines": [
+    {
+      "name": "cordova",
+      "version": ">=10.0.0"
+    }
+  ],
+  "license": "MIT"
+}

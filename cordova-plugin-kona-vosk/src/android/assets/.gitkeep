@@ -1,0 +1,3 @@
+El modelo Vosk se descarga con: npm run fetch-model
+URL: https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip
+Se debe extraer dentro de esta carpeta como subcarpeta "vosk-model-small-es".

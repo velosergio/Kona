@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-kona-vosk"
+        version="0.1.0">
+    <name>KonaVosk</name>
+    <description>Vosk offline speech recognition (Android) para Kona</description>
+    <license>MIT</license>
+    <keywords>vosk,speech,kona</keywords>
+
+    <js-module src="www/kona-vosk.js" name="KonaVosk">
+        <clobbers target="cordova.plugins.KonaVosk" />
+        <clobbers target="window.KonaVosk" />
+    </js-module>
+
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="KonaVosk">
+                <param name="android-package" value="co.areandina.kona.vosk.KonaVoskPlugin" />
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.RECORD_AUDIO" />
+            <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+        </config-file>
+
+        <source-file src="src/android/KonaVoskPlugin.java"
+                     target-dir="src/co/areandina/kona/vosk" />
+
+        <resource-file src="src/android/assets/vosk-model-small-es"
+                       target="src/main/assets/vosk-model-small-es" />
+
+        <framework src="src/android/build-extras.gradle" custom="true" type="gradleReference" />
+    </platform>
+</plugin>

@@ -1,0 +1,74 @@
+{
+  "wakeWords": ["kona", "ok kona", "hola kona"],
+  "commands": {
+    "all_off": ["apagar todo", "apaga todo", "detener todo", "para todo", "alto"],
+    "all_on": ["encender todo", "encende todo", "prender todo", "iniciar todo", "todas las bombas"],
+    "power_set": [
+      "potencia {n}",
+      "nivel {n}",
+      "potencia al {n}",
+      "nivel al {n}",
+      "poner al {n}",
+      "ajustar al {n}",
+      "{n} por ciento"
+    ],
+    "power_up": ["subir", "sube", "aumentar", "aumenta", "mas potencia", "subir nivel"],
+    "power_down": ["bajar", "baja", "reducir", "reduce", "menos potencia", "bajar nivel"],
+    "pump_on": [
+      "encender bomba {id}",
+      "prender bomba {id}",
+      "activar bomba {id}",
+      "bomba {id} encendida"
+    ],
+    "pump_off": [
+      "apagar bomba {id}",
+      "detener bomba {id}",
+      "desactivar bomba {id}",
+      "bomba {id} apagada"
+    ],
+    "status": ["estado", "como estas", "que pasa", "estado de las bombas"]
+  },
+  "numberWords": {
+    "cero": 0,
+    "una": 1,
+    "uno": 1,
+    "dos": 2,
+    "tres": 3,
+    "cuatro": 4,
+    "cinco": 5,
+    "diez": 10,
+    "quince": 15,
+    "veinte": 20,
+    "veinticinco": 25,
+    "treinta": 30,
+    "cuarenta": 40,
+    "cincuenta": 50,
+    "sesenta": 60,
+    "setenta": 70,
+    "setenta y cinco": 75,
+    "ochenta": 80,
+    "noventa": 90,
+    "cien": 100,
+    "ciento": 100
+  },
+  "ordinalWords": {
+    "primera": 0,
+    "primer": 0,
+    "uno": 0,
+    "una": 0,
+    "segunda": 1,
+    "segundo": 1,
+    "dos": 1,
+    "tercera": 2,
+    "tercero": 2,
+    "tres": 2,
+    "cuarta": 3,
+    "cuarto": 3,
+    "cuatro": 3
+  },
+  "stepDelta": 25,
+  "snapStep": 25,
+  "minLevel": 0,
+  "maxLevel": 100,
+  "confidenceThreshold": 0.45
+}

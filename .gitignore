@@ -1,0 +1,21 @@
+node_modules
+dist
+www
+platforms
+plugins
+.vite
+.DS_Store
+*.log
+*.keystore
+*.jks
+local.properties
+.gradle
+build
+.env
+.env.local
+
+# Gradle descargado por scripts/bootstrap-gradle.ps1 (~130 MB)
+.tools/
+
+# Vosk model (descargar segun README)
+cordova-plugin-kona-vosk/src/android/assets/vosk-model-small-es/
