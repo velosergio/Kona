@@ -121,11 +121,20 @@ con `"type": "commonjs"` por si en el futuro vuelves a marcar la raiz como ESM:
 solo arregla `cordova prepare` / `cordova build`, no el primer `prepare` interno
 de `platform add`.
 
-**`Cannot find module 'xcode'` o `'glob'` al instalar plugins**
+**`Cannot find module 'xcode'`, `'glob'` o `'fs.realpath'` al instalar plugins**
 
 `cordova-plugin-zeroconf` arrastra `cordova-plugin-add-swift-support`; sus hooks
-requieren los paquetes npm `xcode` y `glob` aun en Windows. Ya estan en
-`devDependencies`; ejecuta `npm install` en la raiz del proyecto.
+requieren esos paquetes npm aun en Windows. El plugin y sus dependencias ya estan
+en `devDependencies`; ejecuta `npm install` en la raiz del proyecto y vuelve a
+crear la plataforma con `cordova platform rm android` y `cordova platform add android`.
+
+**`cordova\version` no se reconoce como un comando al usar `cordova prepare`**
+
+Limitacion conocida en Windows: el hook `after_prepare` de
+`cordova-plugin-add-swift-support` ejecuta `platforms/android/cordova/version`, que
+no tiene `.bat` en cordova-android 15. Afecta a `cordova prepare` y a
+`npm run cordova:prepare`; usa `cordova build android`, que prepara el proyecto sin
+activar ese paso.
 
 **`Could not find an installed version of Gradle`**
 

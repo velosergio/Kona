@@ -40,6 +40,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "cordova-android": "^15.0.0",
+    "cordova-plugin-add-swift-support": "^2.0.2",
     "cordova-plugin-android-permissions": "^1.1.5",
     "cordova-plugin-kona-vosk": "file:cordova-plugin-kona-vosk",
     "cordova-plugin-zeroconf": "^1.4.2",
